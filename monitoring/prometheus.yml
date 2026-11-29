@@ -1,0 +1,13 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: projeto-docker
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["app-blue:5000"]
+        labels:
+          deployment_slot: blue
+      - targets: ["app-green:5000"]
+        labels:
+          deployment_slot: green
