@@ -96,9 +96,11 @@ O workflow `.github/workflows/ci.yml` roda em pushes para `main` e em Pull Reque
 1. **SAST — Bandit:** procura padrões de código Python com risco de segurança.
 2. **SCA — pip-audit:** consulta vulnerabilidades conhecidas nas dependências de produção e desenvolvimento.
 3. **Build e testes:** constrói a imagem, inicia o contêiner e verifica o comportamento das rotas e dos cabeçalhos de segurança.
-4. **DAST — OWASP ZAP Baseline:** analisa a aplicação em execução e faz a CI falhar quando encontra alertas. O relatório é anexado à execução da CI.
+4. **DAST — OWASP ZAP Baseline:** analisa a aplicação em execução e anexa o relatório `relatorio-zap` à execução. Os avisos do scan ficam disponíveis para revisão e não bloqueiam o PR; falhas de execução do scanner continuam visíveis no check.
 
-Os testes automatizados cobrem as respostas das rotas, as métricas HTTP e cabeçalhos básicos de segurança. Falhas no SAST, SCA, nos testes ou no DAST interrompem o workflow.
+Os testes automatizados cobrem as respostas das rotas, as métricas HTTP e cabeçalhos básicos de segurança. Falhas no SAST, no SCA ou nos testes interrompem o workflow.
+
+Na primeira execução da Prática 6, SAST e SCA passaram. O ZAP encontrou `0 FAIL` e `5 WARN`; `fail_action: true` tratou os avisos como falha. A etapa de relatório também procurou `report_json.json`, mas os nomes personalizados configurados para a execução eram diferentes. A configuração foi ajustada para manter o relatório padrão e anexá-lo sem bloquear o PR por avisos.
 
 ### Evidências da Prática 4
 
@@ -114,8 +116,9 @@ Os testes automatizados cobrem as respostas das rotas, as métricas HTTP e cabe�
 
 Após executar o workflow desta prática, adicione aqui o link da execução aprovada e do artefato `relatorio-zap`:
 
-- **Execução SAST, SCA, testes e DAST:** pendente de execução após o push desta prática.
-- **Relatório DAST:** artefato `relatorio-zap` na mesma execução.
+- **Execução SAST, SCA, testes e DAST aprovada:** pendente após a correção do workflow.
+- **Execução inicial com falha:** pendente — registrar o link da execução que apresentou `0 FAIL` e `5 WARN`.
+- **Relatório DAST:** artefato `relatorio-zap` na execução aprovada.
 
 ## Estratégia de implantação — Blue-Green
 
