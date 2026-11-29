@@ -1,0 +1,55 @@
+x-app-common: &app-common
+  build: .
+  image: projeto-docker:local
+  restart: unless-stopped
+  depends_on:
+    - jaeger
+  healthcheck:
+    test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=2)
+    interval: 10s
+    timeout: 3s
+    retries: 5
+
+services:
+  app-blue:
+    <<: *app-common
+    environment:
+      OTEL_SERVICE_NAME: projeto-docker-blue
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318/v1/traces
+
+  app-green:
+    <<: *app-common
+    environment:
+      OTEL_SERVICE_NAME: projeto-docker-green
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318/v1/traces
+
+  proxy:
+    image: nginx:1.30.8-alpine
+    restart: unless-stopped
+    ports:
+      - "5000:80"
+    volumes:
+      - ./deploy/nginx-active.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      app-blue:
+        condition: service_healthy
+
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+
+  jaeger:
+    image: cr.jaegertracing.io/jaegertracing/jaeger:2.23.0
+    restart: unless-stopped
+    ports:
+      - "16686:16686"
