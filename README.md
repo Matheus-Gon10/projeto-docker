@@ -114,11 +114,8 @@ Na primeira execução da Prática 6, SAST e SCA passaram. O ZAP encontrou `0 FA
 
 ### Evidência da nova CI de segurança
 
-Após executar o workflow desta prática, adicione aqui o link da execução aprovada e do artefato `relatorio-zap`:
-
-- **Execução SAST, SCA, testes e DAST aprovada:** pendente após a correção do workflow.
-- **Execução inicial com falha:** pendente — registrar o link da execução que apresentou `0 FAIL` e `5 WARN`.
-- **Relatório DAST:** artefato `relatorio-zap` na execução aprovada.
+- **Execução SAST, SCA, testes e DAST aprovada:** [ver execução no GitHub Actions](https://github.com/Matheus-Gon10/projeto-docker/actions/runs/46323496248).
+- **Relatório DAST:** artefato `relatorio-zap` disponível nessa execução.
 
 ## Estratégia de implantação — Blue-Green
 
